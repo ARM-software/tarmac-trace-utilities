@@ -212,7 +212,8 @@ class TarmacLineParserImpl {
 
     string line;
     size_t pos, size;
-    const ParseParams &params;
+    // A reference here would dangle if the caller passed a temporary.
+    const ParseParams params;
     set<string> unrecognised_registers_already_reported;
     set<string> unrecognised_system_operations_reported;
     set<string> unrecognised_tarmac_events_reported;
