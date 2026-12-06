@@ -179,6 +179,18 @@ add_test(NAME calltree-truncated
       ${CMAKE_BINARY_DIR}/tarmac-calltree --image ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.elf ${CMAKE_CURRENT_SOURCE_DIR}/quicksort-truncated.tarmac
   )
 
+# Test of tarmac-calltree on a small hand-written trace in which a
+# function returns with a different sp from the one it was called
+# with, so the return is not matched as it happens. The call must be
+# shown as returning when its return address is executed, not as
+# still open at the end of the trace.
+# Expected output is in calltree-sp-mismatch.ref.
+add_test(NAME calltree-sp-mismatch
+  COMMAND ${test_driver_cmd}
+      --compare reffile:${CMAKE_CURRENT_SOURCE_DIR}/calltree-sp-mismatch.ref stdout
+      ${CMAKE_BINARY_DIR}/tarmac-calltree ${CMAKE_CURRENT_SOURCE_DIR}/calltree-sp-mismatch.tarmac
+  )
+
 # Tests of tarmac-flamegraph on the same quicksort.tarmac trace file.
 # Expected output, with and without symbol annotations from the ELF
 # file, is in flamegraph-quicksort-*.ref.

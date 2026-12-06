@@ -1112,6 +1112,29 @@ void Index::build_call_tree()
          * set of calls that still look live.
          */
         for (const PendingCall &call : pending_calls) {
+            // First check whether the return address was in fact
+            // executed after the call. If so, the call did return and
+            // we simply failed to match it (usually because sp
+            // differed, e.g. the callee switched stacks), so treat
+            // the first execution of the return address as the
+            // return rather than leaving the call open.
+            ByPCPayload finder, found;
+            finder.pc = call.pc & ~(unsigned long long)1;
+            finder.trace_file_firstline = call.call_line;
+            if (bypctree->succ(bypcroot, finder, &found, nullptr) &&
+                found.pc == finder.pc) {
+                if (idiags.debug_call_heuristics)
+                    idiags.diag()
+                        << "call @ " << call.call_line
+                        << " unmatched, but return address executed @ "
+                        << found.trace_file_firstline << "; treating as return"
+                        << endl;
+                found_callrets.insert(CallReturn(call.call_line, +1));
+                found_callrets.insert(
+                    CallReturn(found.trace_file_firstline, -1));
+                continue;
+            }
+
             if (idiags.debug_call_heuristics)
                 idiags.diag() << "call @ " << call.call_line
                               << " never returned; treating as open to "
