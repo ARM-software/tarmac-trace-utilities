@@ -30,6 +30,7 @@
     {"ph":"X","cat":"function","name":"quicksort","pid":1,"tid":1,"ts":1927,"dur":6,"args":{"pc":"0x8038","line":4052}},
     {"ph":"X","cat":"function","name":"quicksort","pid":1,"tid":1,"ts":1971,"dur":42,"args":{"pc":"0x8038","line":4147}},
     {"ph":"X","cat":"function","name":"quicksort","pid":1,"tid":1,"ts":2000,"dur":6,"args":{"pc":"0x8038","line":4207}},
-    {"ph":"X","cat":"function","name":"sys_write0","pid":1,"tid":1,"ts":2030,"dur":3,"args":{"pc":"0x80ec","line":4290}}
+    {"ph":"X","cat":"function","name":"sys_write0","pid":1,"tid":1,"ts":2030,"dur":3,"args":{"pc":"0x80ec","line":4290}},
+    {"ph":"X","cat":"function","name":"sys_exit","pid":1,"tid":1,"ts":2037,"dur":7,"args":{"pc":"0x80c8","line":4305}}
   ]
 }

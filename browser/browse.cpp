@@ -406,6 +406,19 @@ void Browser::TraceView::set_fold_state(unsigned firstline, unsigned lastline,
 
 unsigned Browser::TraceView::visible_to_physical_line(unsigned visline)
 {
+    // The line one past the last visible line maps to one past the
+    // last physical line. Handle that explicitly: if the trace ends
+    // inside a folded function (which happens when a call never
+    // returns), the last physical lines are hidden, and the depth
+    // search below would have no visible line to land on.
+    if (visline >= total_visible_lines()) {
+        SeqOrderPayload last;
+        bool ret = br.find_buffer_limit(true, &last);
+        (void)ret; // squash compiler warning if asserts compiled out
+        assert(ret);
+        return last.trace_file_firstline + last.trace_file_lines;
+    }
+
     FoldStatePayload fsp;
 
     /*
@@ -809,13 +822,25 @@ bool Browser::TraceView::physline_range_for_containing_function(
 
     unsigned foldedlineafter =
         br.lrt_translate(physlinehere - 1, 0, UINT_MAX, 0, fold_depth);
-    unsigned physlineafter =
-        br.lrt_translate(foldedlineafter, 0, fold_depth, 0, UINT_MAX) + 1;
     unsigned physlinefirstwithin =
         br.lrt_translate(foldedlineafter - 1, 0, fold_depth, 0, UINT_MAX) + 2;
-
     *firstline = physlinefirstwithin;
-    *lastline = physlineafter - 1;
+
+    // If the function never returns (the indexer treats a call that
+    // is still open at the end of the trace as returning there),
+    // there is no later line at a shallower depth to find, and the
+    // function extends to the last line of the trace.
+    auto after =
+        br.lrt_translate_may_fail(foldedlineafter, 0, fold_depth, 0, UINT_MAX);
+    if (after.first) {
+        *lastline = after.second; // = (physlineafter + 1) - 1
+    } else {
+        SeqOrderPayload last;
+        bool ret = br.find_buffer_limit(true, &last);
+        (void)ret; // squash compiler warning if asserts compiled out
+        assert(ret);
+        *lastline = last.trace_file_firstline + last.trace_file_lines - 1;
+    }
     *depth = fold_depth;
     return true;
 }

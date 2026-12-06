@@ -55,3 +55,5 @@ o t:1 l:157 pc:0x8000 - t:2044 l:4321 pc:0x80e4 : _start
                 o t:2000 l:4207 pc:0x8038 - t:2006 l:4228 pc:0x8050 : quicksort
   - t:2029 l:4288 pc:0x8028 - t:2034 l:4296 pc:0x802c
     o t:2030 l:4290 pc:0x80ec - t:2033 l:4295 pc:0x80f8 : sys_write0
+  - t:2036 l:4304 pc:0x8034 - t:2044 l:4321 pc:0x80e4
+    o t:2037 l:4305 pc:0x80c8 - t:2044 l:4321 pc:0x80e4 : sys_exit

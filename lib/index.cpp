@@ -1094,6 +1094,33 @@ void Index::build_call_tree()
      * main seqtree to fill in the call depth fields.
      */
     if (iparams.record_calls) {
+        /*
+         * Any call still pending at the end of the trace never
+         * returned. That's the normal shape of a trace from a system
+         * that hung, or was stopped mid-run: the function containing
+         * the hang, and every caller above it, are still active.
+         * Treat each such call as returning at the end of the trace,
+         * so that those functions get a call depth like any other
+         * (and so can be folded in the browser, and appear in
+         * tarmac-calltree as the open chain of calls leading to the
+         * end of the trace). Inserting the +1 with no matching -1
+         * does exactly that, since the depth count simply never
+         * comes back down.
+         *
+         * Calls whose stack frames have since been popped were
+         * already discarded by update_sp(), so what remains is the
+         * set of calls that still look live.
+         */
+        for (const PendingCall &call : pending_calls) {
+            if (idiags.debug_call_heuristics)
+                idiags.diag() << "call @ " << call.call_line
+                              << " never returned; treating as open to "
+                                 "end of trace"
+                              << endl;
+            found_callrets.insert(CallReturn(call.call_line, +1));
+        }
+        pending_calls.clear();
+
         {
             CallDepthCountingTreeWalker visitor(found_callrets);
             seqtree->walk(seqroot, WalkOrder::Inorder, ref(visitor));

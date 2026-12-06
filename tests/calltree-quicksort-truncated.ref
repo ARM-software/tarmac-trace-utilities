@@ -1,0 +1,11 @@
+o t:1 l:157 pc:0x8000 - t:688 l:1478 pc:0x8040 : _start
+  - t:9 l:175 pc:0x8020 - t:688 l:1478 pc:0x8040
+    o t:10 l:177 pc:0x8038 - t:688 l:1478 pc:0x8040 : quicksort
+      - t:366 l:858 pc:0x8078 - t:688 l:1478 pc:0x8040
+        o t:367 l:860 pc:0x8038 - t:688 l:1478 pc:0x8040 : quicksort
+          - t:580 l:1263 pc:0x8078 - t:688 l:1478 pc:0x8040
+            o t:581 l:1265 pc:0x8038 - t:688 l:1478 pc:0x8040 : quicksort
+              - t:655 l:1409 pc:0x8078 - t:688 l:1478 pc:0x8040
+                o t:656 l:1411 pc:0x8038 - t:688 l:1478 pc:0x8040 : quicksort
+                  - t:685 l:1470 pc:0x8078 - t:688 l:1478 pc:0x8040
+                    o t:686 l:1472 pc:0x8038 - t:688 l:1478 pc:0x8040 : quicksort

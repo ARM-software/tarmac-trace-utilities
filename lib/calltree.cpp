@@ -178,8 +178,17 @@ class CallDepthTracker {
 
     void finish(const SeqOrderPayload &finalNode)
     {
-        if (depth == 0)
+        // Any call still open here never returned: the indexer
+        // treats such a call as returning at the end of the trace,
+        // so close each one, innermost first, at the final node. The
+        // caller is given the final node as the resume site too, so
+        // that call_sites and resume_sites stay paired.
+        while (CT.size() > 1) {
             CT.back()->setFunctionExit(finalNode);
+            CT.pop_back();
+            CT.back()->addResumeSite(finalNode);
+        }
+        CT.back()->setFunctionExit(finalNode);
     }
 };
 } // namespace

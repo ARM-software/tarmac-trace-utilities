@@ -168,6 +168,17 @@ add_test(NAME calltree-offset
       ${CMAKE_BINARY_DIR}/tarmac-calltree --image ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.elf ${CMAKE_CURRENT_SOURCE_DIR}/calltree-offset.tarmac
   )
 
+# Test of tarmac-calltree on a trace that stops inside nested calls:
+# quicksort-truncated.tarmac is the first 1480 lines of
+# quicksort.tarmac, which ends five recursive calls deep. The calls
+# still open at the end of the trace must appear in the tree.
+# Expected output is in calltree-quicksort-truncated.ref.
+add_test(NAME calltree-truncated
+  COMMAND ${test_driver_cmd}
+      --compare reffile:${CMAKE_CURRENT_SOURCE_DIR}/calltree-quicksort-truncated.ref stdout
+      ${CMAKE_BINARY_DIR}/tarmac-calltree --image ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.elf ${CMAKE_CURRENT_SOURCE_DIR}/quicksort-truncated.tarmac
+  )
+
 # Tests of tarmac-flamegraph on the same quicksort.tarmac trace file.
 # Expected output, with and without symbol annotations from the ELF
 # file, is in flamegraph-quicksort-*.ref.
