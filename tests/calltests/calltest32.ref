@@ -50,12 +50,14 @@ transfer of control @ 208, sp=ffff8, pc=20178
   inserting as pending call with sp=ffff8 lr=20174
 transfer of control @ 219, sp=100000, pc=200f8
   looks like return for call @ 196
+  discarding pending call @ 208 inside the call that returned
 transfer of control @ 221, sp=100000, pc=20188
   inserting as pending call with sp=100000 lr=200fc
 transfer of control @ 230, sp=ffff8, pc=201b0
   inserting as pending call with sp=ffff8 lr=201b0
 transfer of control @ 240, sp=100000, pc=200fc
   looks like return for call @ 221
+  discarding pending call @ 230 inside the call that returned
 transfer of control @ 242, sp=100000, pc=201c0
   inserting as pending call with sp=100000 lr=20100
 transfer of control @ 248, sp=ffff8, pc=201d0

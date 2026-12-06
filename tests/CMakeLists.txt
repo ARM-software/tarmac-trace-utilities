@@ -191,6 +191,17 @@ add_test(NAME calltree-sp-mismatch
       ${CMAKE_BINARY_DIR}/tarmac-calltree ${CMAKE_CURRENT_SOURCE_DIR}/calltree-sp-mismatch.tarmac
   )
 
+# Test of tarmac-calltree on a small hand-written trace in which a
+# function uses BL as a plain branch, and then returns. The BL looks
+# like a call that never returns, but it is inside a call that has
+# finished, so it must not be shown as open at the end of the trace.
+# Expected output is in calltree-enclosed.ref.
+add_test(NAME calltree-enclosed
+  COMMAND ${test_driver_cmd}
+      --compare reffile:${CMAKE_CURRENT_SOURCE_DIR}/calltree-enclosed.ref stdout
+      ${CMAKE_BINARY_DIR}/tarmac-calltree ${CMAKE_CURRENT_SOURCE_DIR}/calltree-enclosed.tarmac
+  )
+
 # Tests of tarmac-flamegraph on the same quicksort.tarmac trace file.
 # Expected output, with and without symbol annotations from the ELF
 # file, is in flamegraph-quicksort-*.ref.
