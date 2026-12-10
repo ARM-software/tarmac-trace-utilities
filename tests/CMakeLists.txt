@@ -247,6 +247,14 @@ add_test(NAME vcd-function-timestamp-no-date
       ${CMAKE_BINARY_DIR}/tarmac-vcd --index quicksort.tarmac.index --image ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.elf ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.tarmac --use-tarmac-timestamps --no-date -o quicksort-function-timestamp.vcd
   )
 
+# Regression test for issue #42: tarmac-vcd on a trace with LD and ST records.
+add_test(NAME vcd-ldst
+  COMMAND ${test_driver_cmd}
+      --tempfile vcd-ldst.tarmac.index
+      --compare reffile:${CMAKE_CURRENT_SOURCE_DIR}/vcd-ldst.ref outfile:vcd-ldst.vcd
+      ${CMAKE_BINARY_DIR}/tarmac-vcd --li --index vcd-ldst.tarmac.index ${CMAKE_CURRENT_SOURCE_DIR}/vcd-ldst.tarmac --no-date -o vcd-ldst.vcd
+  )
+
 # Tests of tarmac-truncate.
 add_test(NAME truncate-crash32
   COMMAND ${test_driver_cmd}
