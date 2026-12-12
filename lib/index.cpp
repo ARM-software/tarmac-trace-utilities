@@ -256,7 +256,27 @@ void Index::update_pc(unsigned long long pc, unsigned long long next_pc,
 
             found_callrets.insert(CallReturn(it->call_line, +1));
             found_callrets.insert(CallReturn(prev_lineno, -1));
+
+            // Now that this call has returned, nothing called from
+            // inside it can still be active. Discard any pending call
+            // made after it began (either it wasn't really a call, or
+            // we failed to spot its return) so it cannot later produce
+            // a false-positive match.
+            unsigned returned_call_line = it->call_line;
             pending_calls.erase(it);
+            for (auto pit = pending_calls.begin();
+                 pit != pending_calls.end();) {
+                if (pit->call_line > returned_call_line) {
+                    if (idiags.debug_call_heuristics)
+                        idiags.diag()
+                            << "  discarding pending call @ "
+                            << pit->call_line
+                            << " inside the call that returned" << endl;
+                    pit = pending_calls.erase(pit);
+                } else {
+                    ++pit;
+                }
+            }
         } else if (expected_next_lr != KNOWN_INVALID_PC &&
                    read_memtree_reg(REG_lr(), &lr) &&
                    insns_since_lr_update < BRANCH_LR_WRITE_THRESHOLD &&
