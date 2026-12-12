@@ -168,6 +168,18 @@ add_test(NAME calltree-offset
       ${CMAKE_BINARY_DIR}/tarmac-calltree --image ${CMAKE_CURRENT_SOURCE_DIR}/quicksort.elf ${CMAKE_CURRENT_SOURCE_DIR}/calltree-offset.tarmac
   )
 
+# Test of tarmac-calltree on a small hand-written trace in which a
+# function uses BL as a plain branch and then returns, and later
+# execution visits the address after the BL at the same SP. The
+# pending call from the BL must be discarded when the enclosing call
+# returns, so the later visit does not falsely match it as a return.
+# Expected output is in calltree-enclosed.ref.
+add_test(NAME calltree-enclosed
+  COMMAND ${test_driver_cmd}
+      --compare reffile:${CMAKE_CURRENT_SOURCE_DIR}/calltree-enclosed.ref stdout
+      ${CMAKE_BINARY_DIR}/tarmac-calltree ${CMAKE_CURRENT_SOURCE_DIR}/calltree-enclosed.tarmac
+  )
+
 # Tests of tarmac-flamegraph on the same quicksort.tarmac trace file.
 # Expected output, with and without symbol annotations from the ELF
 # file, is in flamegraph-quicksort-*.ref.
