@@ -371,3 +371,10 @@ R X1 --------
 20002 clk R P7 fedcba98_76543210
 20003 clk R P13 0f0e0d0c_0b0a0908_07060504_03020100
 20004 clk R P23 1f1e1d1c_1b1a1918_17161514_13121110_0f0e0d0c_0b0a0908_07060504_03020100
+
+# Memory accesses in a system with two-stage address translation,
+# which prints the output of both stages as two comma-separated
+# physical addresses after the virtual one. The parser tracks virtual
+# addresses only, so it should accept and ignore the second one.
+3376010860100431 ps MR8 0000ebb48e536ffc:0081f8e97ffc_NS,0081f8e99000_NS 656e696d_6f6e654d
+24 clk MW8 0000815c:00000000815c_S,00000000815e_S deadbeef_cafebabe

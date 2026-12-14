@@ -359,3 +359,7 @@ Parse warning: unsupported system operation 'AT'
 * RegisterEvent time=20003 reg=p13 offset=0 bytes=0f:0e:0d:0c:0b:0a:09:08:07:06:05:04:03:02:01:00
 --- Tarmac line: 20004 clk R P23 1f1e1d1c_1b1a1918_17161514_13121110_0f0e0d0c_0b0a0908_07060504_03020100
 * RegisterEvent time=20004 reg=p23 offset=0 bytes=1f:1e:1d:1c:1b:1a:19:18:17:16:15:14:13:12:11:10:0f:0e:0d:0c:0b:0a:09:08:07:06:05:04:03:02:01:00
+--- Tarmac line: 3376010860100431 ps MR8 0000ebb48e536ffc:0081f8e97ffc_NS,0081f8e99000_NS 656e696d_6f6e654d
+* MemoryEvent time=3376010860100431 read=true known=true addr=ebb48e536ffc size=8 contents=656e696d6f6e654d
+--- Tarmac line: 24 clk MW8 0000815c:00000000815c_S,00000000815e_S deadbeef_cafebabe
+* MemoryEvent time=24 read=false known=true addr=815c size=8 contents=deadbeefcafebabe
