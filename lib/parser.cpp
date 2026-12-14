@@ -1108,6 +1108,20 @@ class TarmacLineParserImpl {
                     parse_error(tok, _("expected physical memory address "
                                        "after ':'"));
                 tok = lex();
+                if (tok == ',') {
+                    /*
+                     * In a system with two-stage address translation,
+                     * a second physical address can follow the first
+                     * one, separated by a comma, giving the output of
+                     * stage 2. As above, we only track virtual
+                     * addresses, so we ignore this one too.
+                     */
+                    tok = lex();
+                    if (!tok.ishexwithoptionalnamespace())
+                        parse_error(tok, _("expected second physical memory "
+                                           "address after ','"));
+                    tok = lex();
+                }
             }
 
             if (tok == '(') {
